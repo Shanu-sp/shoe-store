@@ -98,7 +98,7 @@
                   {% if forloop.first and s.stock > 0 %}checked{% endif %}
                   required
                 />
-                <label class="size-option-label" for="size-{{ s.id }}">{{ s.size }}</label>
+                <label class="size-option-label" for="size-{{ s.id }}" data-size-label="{{ s.size }}">{{ s.size }}</label>
               </div>
             {% empty %}
               <p class="text-danger small mb-0">No sizes configured for this product.</p>

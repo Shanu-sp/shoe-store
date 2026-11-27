@@ -1,44 +1,55 @@
 {% load humanize %}
-<div class="shoe-card">
+<article class="shoe-card">
+  <div class="shoe-card-topbar">
+    <span class="shoe-brand-label">{{ product.brand.name }}</span>
+    <span class="shoe-cat-chip">{{ product.category.name }}</span>
+  </div>
+
   <a href="{% url 'store:detail' product.slug %}" class="shoe-card-media">
+    <span class="shoe-card-glow" aria-hidden="true"></span>
     {% if product.has_offer %}
-      <span class="offer-pill">-{{ product.discount_percent }}% OFF</span>
+      <span class="offer-pill">
+        <i class="bi bi-lightning-charge-fill me-1"></i>-{{ product.discount_percent }}% OFF
+      </span>
     {% endif %}
-    <span class="category-pill">{{ product.category.name }}</span>
     <img src="{{ product.image.url }}" alt="{{ product.brand.name }} {{ product.name }}" loading="lazy" />
   </a>
 
   <div class="shoe-card-body">
-    <span class="shoe-brand-label">{{ product.brand.name }}</span>
     <a href="{% url 'store:detail' product.slug %}" class="shoe-title">
       {{ product.name }}
     </a>
 
     {% if product.offer_label and product.has_offer %}
-      <div class="mb-2">
-        <span class="badge bg-danger-subtle text-danger fw-semibold">{{ product.offer_label }}</span>
+      <div class="shoe-deal-wrap mb-2">
+        <span class="shoe-deal-pill">{{ product.offer_label }}</span>
       </div>
     {% endif %}
 
-    <div class="price-row mt-auto mb-2">
-      <span class="price-current">₹{{ product.price|floatformat:0|intcomma }}</span>
+    <div class="shoe-price-strip mt-auto mb-3">
+      <div>
+        <div class="price-current">₹{{ product.price|floatformat:0|intcomma }}</div>
+        {% if product.has_offer %}
+          <div class="price-mrp">MRP ₹{{ product.mrp_price|floatformat:0|intcomma }}</div>
+        {% endif %}
+      </div>
       {% if product.has_offer %}
-        <span class="price-mrp">₹{{ product.mrp_price|floatformat:0|intcomma }}</span>
-        <span class="price-save">Save ₹{{ product.savings|floatformat:0|intcomma }}</span>
+        <span class="price-save-badge">Save ₹{{ product.savings|floatformat:0|intcomma }}</span>
       {% endif %}
     </div>
 
     {% with sizes=product.sizes.all %}
       {% if sizes %}
-      <div class="shoe-size-hint mb-2">
-        {% for sz in sizes|slice:":3" %}{% if sz.stock > 0 %}<span>{{ sz.size }}</span>{% endif %}{% endfor %}
-        {% if sizes|length > 3 %}<span class="text-muted">+{{ sizes|length|add:"-3" }}</span>{% endif %}
+      <div class="shoe-size-hint mb-3">
+        {% for sz in sizes|slice:":3" %}{% if sz.stock > 0 %}<span data-size-label="{{ sz.size }}">{{ sz.size }}</span>{% endif %}{% endfor %}
+        {% if sizes|length > 3 %}<span class="more">+{{ sizes|length|add:"-3" }}</span>{% endif %}
       </div>
       {% endif %}
     {% endwith %}
 
-    <a href="{% url 'store:detail' product.slug %}" class="btn btn-dark btn-sm w-100 fw-semibold">
-      View &amp; Select Size
+    <a href="{% url 'store:detail' product.slug %}" class="shoe-card-cta">
+      <span>View &amp; Select Size</span>
+      <i class="bi bi-arrow-right"></i>
     </a>
   </div>
-</div>
+</article>

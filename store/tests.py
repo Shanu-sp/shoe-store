@@ -83,6 +83,8 @@ class StorefrontIntegrationTests(TestCase):
         self.assertEqual(home_res.status_code, 200)
         self.assertContains(home_res, 'hero-spotlight-stage')
         self.assertContains(home_res, 'data-copy-code="SHOE10"')
+        self.assertContains(home_res, 'id="storeSettingsDrawer"')
+        self.assertContains(home_res, 'id="navSettingsBtn"')
         self.assertNotContains(home_res, 'logoutConfirmModal')
 
         self.assertEqual(self.client.get(reverse('store:category_products', args=['men'])).status_code, 200)

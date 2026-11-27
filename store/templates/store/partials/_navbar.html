@@ -1,7 +1,190 @@
 <nav class="navbar navbar-expand-lg store-navbar sticky-top" aria-label="Main navigation">
   <div class="container">
-    <a class="navbar-brand brand-wordmark" href="{% url 'store:home' %}">
-      SHOE<span>STORE</span>
+    <a
+      id="shoeStoreLogo"
+      class="navbar-brand brand-logo-link"
+      href="{% url 'store:home' %}"
+      aria-label="ShoeStore Home"
+    >
+      <!-- Multi-color wavy lines flowing left-to-right on the left sneaker mark only (not over ShoeStore text) -->
+      <span class="logo-waves" aria-hidden="true">
+        <svg class="logo-wave logo-wave--1" viewBox="0 0 240 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="logoWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e11d48" />
+              <stop offset="50%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#e11d48" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 10 Q 15 3, 30 10 T 60 10 T 90 10 T 120 10 T 150 10 T 180 10 T 210 10 T 240 10"
+            fill="none"
+            stroke="url(#logoWaveGrad1)"
+            stroke-width="1.8"
+            stroke-opacity="0.75"
+          />
+        </svg>
+
+        <svg class="logo-wave logo-wave--2" viewBox="0 0 240 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="logoWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#818cf8" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 17 Q 15 26, 30 17 T 60 17 T 90 17 T 120 17 T 150 17 T 180 17 T 210 17 T 240 17"
+            fill="none"
+            stroke="url(#logoWaveGrad2)"
+            stroke-width="1.8"
+            stroke-opacity="0.75"
+          />
+        </svg>
+
+        <svg class="logo-wave logo-wave--3" viewBox="0 0 240 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="logoWaveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="50%" stop-color="#34d399" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 24 Q 15 15, 30 24 T 60 24 T 90 24 T 120 24 T 150 24 T 180 24 T 210 24 T 240 24"
+            fill="none"
+            stroke="url(#logoWaveGrad3)"
+            stroke-width="1.6"
+            stroke-opacity="0.72"
+          />
+        </svg>
+
+        <svg class="logo-wave logo-wave--4" viewBox="0 0 240 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="logoWaveGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fb7185" />
+              <stop offset="50%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#fb7185" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 31 Q 15 39, 30 31 T 60 31 T 90 31 T 120 31 T 150 31 T 180 31 T 210 31 T 240 31"
+            fill="none"
+            stroke="url(#logoWaveGrad4)"
+            stroke-width="1.6"
+            stroke-opacity="0.7"
+          />
+        </svg>
+
+        <svg class="logo-wave logo-wave--5" viewBox="0 0 240 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="logoWaveGrad5" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2dd4bf" />
+              <stop offset="50%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#2dd4bf" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 37 Q 15 30, 30 37 T 60 37 T 90 37 T 120 37 T 150 37 T 180 37 T 210 37 T 240 37"
+            fill="none"
+            stroke="url(#logoWaveGrad5)"
+            stroke-width="1.4"
+            stroke-opacity="0.65"
+          />
+        </svg>
+      </span>
+
+      <svg class="logo-svg" viewBox="0 0 68 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="shoeBodyGrad" x1="14" y1="14" x2="56" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e11d48" />
+            <stop offset="55%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+          <linearGradient id="orbitGrad" x1="6" y1="8" x2="62" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#e11d48" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+
+        <!-- Dynamic broken orbit arc behind sneaker -->
+        <ellipse
+          class="orbit-arc"
+          cx="35"
+          cy="25"
+          rx="25"
+          ry="11.5"
+          transform="rotate(-16 35 25)"
+          stroke="url(#orbitGrad)"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-dasharray="92 28"
+        />
+
+        <!-- Speed trails -->
+        <path
+          class="speed-streak"
+          d="M3 22H14M6 27.5H16"
+          stroke="#38bdf8"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+
+        <!-- Synced ground shadow -->
+        <ellipse class="ground-shadow" cx="36" cy="40.5" rx="19" ry="2.2" fill="#020617" fill-opacity="0.55" />
+
+        <!-- Sculpted Sneaker Mark -->
+        <g class="shoe-assembly">
+          <!-- Upper body with curved ankle collar & sleek toe -->
+          <path
+            d="M17 32.5L19.5 18.5C20 16.8 21.8 16.5 23 17.5C25.5 19.6 28.5 19.5 30.8 17.2C31.6 16.4 33 16.8 33.5 17.8L36.2 22.8L46.5 24.4C51.2 25.1 54.5 28 55 32.5H17Z"
+            fill="url(#shoeBodyGrad)"
+          />
+          <!-- Heel tab highlight -->
+          <path
+            d="M18.6 21.5L21.5 21.5"
+            stroke="#f8fafc"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-opacity="0.7"
+          />
+          <!-- Sculpted midsole -->
+          <path
+            d="M15.5 32.2H55.5C56.8 32.2 57.5 33.3 57.2 34.8C56.9 36.2 55.6 37 54 37H17.2C15.8 37 15 36 15 34.6V33.2C15 32.6 15.2 32.2 15.5 32.2Z"
+            fill="#f8fafc"
+          />
+          <!-- Outsole accent strip -->
+          <path
+            d="M16.5 36.8H54.5"
+            stroke="#38bdf8"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <!-- Air unit glow window -->
+          <rect class="air-pod" x="20.5" y="33.5" width="7.5" height="2.2" rx="1.1" fill="#0f172a" />
+          <!-- Side speed wing -->
+          <path
+            d="M24 29.2L35.5 24.8L42.5 28.6"
+            stroke="#0f172a"
+            stroke-width="2.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- Laces anchored cleanly along instep -->
+          <path
+            d="M35.2 21.4L37.8 23.2M38.8 22.2L41.4 24"
+            stroke="#f8fafc"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </g>
+      </svg>
+
+      <span class="brand-wordmark-stack">
+        <span class="brand-wordmark">SHOE<span>STORE</span></span>
+        <span class="brand-tagline">Every Stride</span>
+      </span>
     </a>
 
     <button
@@ -74,33 +257,58 @@
         </button>
       </form>
 
-      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
-        <a href="{% url 'store:cart' %}" class="nav-cart-btn">
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0 flex-shrink-0">
+        <a
+          href="{% url 'store:cart' %}"
+          class="nav-icon-circle nav-cart-btn"
+          aria-label="Shopping Cart"
+          title="Shopping Cart"
+        >
           <i class="bi bi-bag"></i>
-          <span>Cart</span>
           {% if cart_count > 0 %}
           <span class="cart-badge">{{ cart_count }}</span>
           {% endif %}
         </a>
 
         {% if user.is_authenticated %}
-          <a href="{% url 'store:profile' %}" class="btn btn-outline-light btn-sm fw-semibold">
-            <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+          <a
+            href="{% url 'store:profile' %}"
+            class="nav-icon-circle nav-avatar-btn"
+            aria-label="{{ user.username }} Profile"
+            title="{{ user.username }} — My Orders &amp; Profile"
+          >
+            {{ user.username|slice:":1"|upper }}
           </a>
           {% if user.is_staff %}
-          <a href="/admin/" class="btn btn-warning btn-sm fw-semibold">Admin</a>
+          <a href="/admin/" class="btn btn-warning btn-sm nav-pill-btn fw-semibold">Admin</a>
           {% endif %}
+        {% else %}
+          <a href="{% url 'store:login' %}" class="btn btn-outline-light btn-sm nav-pill-btn fw-semibold">Login</a>
+          <a href="{% url 'store:signup' %}" class="btn btn-primary btn-sm nav-pill-btn fw-semibold">Sign Up</a>
+        {% endif %}
+
+        <button
+          type="button"
+          id="navSettingsBtn"
+          class="nav-icon-circle nav-settings-btn"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#storeSettingsDrawer"
+          aria-controls="storeSettingsDrawer"
+          aria-label="Settings"
+          title="Settings &amp; Theme"
+        >
+          <i class="bi bi-gear-fill"></i>
+        </button>
+
+        {% if user.is_authenticated %}
           <button
             type="button"
-            class="btn btn-sm btn-danger fw-semibold"
+            class="btn btn-sm btn-danger nav-pill-btn fw-semibold"
             data-bs-toggle="modal"
             data-bs-target="#logoutConfirmModal"
           >
             Logout
           </button>
-        {% else %}
-          <a href="{% url 'store:login' %}" class="btn btn-outline-light btn-sm fw-semibold">Login</a>
-          <a href="{% url 'store:signup' %}" class="btn btn-primary btn-sm fw-semibold">Sign Up</a>
         {% endif %}
       </div>
     </div>

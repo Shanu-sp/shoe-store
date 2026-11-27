@@ -46,15 +46,202 @@ main {
   padding: 0.7rem 0;
 }
 
+.brand-logo-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 2px;
+  margin-right: 0.75rem;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.logo-waves {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 72%, transparent 100%);
+}
+
+.logo-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.logo-wave--1 {
+  animation: logoWaveFlowRight 4.6s linear infinite;
+}
+
+.logo-wave--2 {
+  animation: logoWaveFlowRight 6.4s linear infinite;
+}
+
+.logo-wave--3 {
+  animation: logoWaveFlowRight 3.8s linear infinite;
+}
+
+.logo-wave--4 {
+  animation: logoWaveFlowRight 5.4s linear infinite;
+}
+
+.logo-wave--5 {
+  animation: logoWaveFlowRight 4.1s linear infinite;
+}
+
+@keyframes logoWaveFlowRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.brand-logo-link:hover {
+  transform: translateY(-1px);
+}
+
+.brand-logo-link:active {
+  transform: scale(0.98);
+}
+
+.logo-svg {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 36px;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.shoe-assembly {
+  transform-origin: 35px 27px;
+  animation: logoIdleFloat 3.2s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ground-shadow {
+  transform-origin: 36px 40.5px;
+  animation: logoShadowSync 3.2s ease-in-out infinite;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+@keyframes logoIdleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2.4px) rotate(-1.6deg); }
+}
+
+@keyframes logoShadowSync {
+  0%, 100% { transform: scaleX(1); opacity: 0.55; }
+  50% { transform: scaleX(0.88); opacity: 0.32; }
+}
+
+.brand-logo-link:hover .shoe-assembly {
+  animation: none;
+  transform: translate(3px, -2px) rotate(-7deg);
+}
+
+.brand-logo-link:hover .ground-shadow {
+  animation: none;
+  transform: scaleX(0.84) translateX(2px);
+  opacity: 0.28;
+}
+
+.brand-logo-link.is-energized .shoe-assembly {
+  animation: logoStrideBurst 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes logoStrideBurst {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  40% { transform: translate(6px, -4px) rotate(-10deg) scale(1.07); }
+  75% { transform: translate(-2px, 1px) rotate(2deg) scale(0.98); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+.orbit-arc {
+  transform-origin: 35px 25px;
+  opacity: 0.78;
+  transition: transform 0.45s ease, opacity 0.3s ease;
+}
+
+.brand-logo-link:hover .orbit-arc {
+  opacity: 1;
+  transform: scale(1.07) rotate(10deg);
+}
+
+.speed-streak {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.brand-logo-link:hover .speed-streak {
+  stroke-dashoffset: -12;
+}
+
+.air-pod {
+  transition: fill 0.25s ease;
+}
+
+.brand-logo-link:hover .air-pod {
+  fill: #38bdf8;
+}
+
+.brand-wordmark-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.02;
+}
+
 .brand-wordmark {
   font-weight: 800;
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   letter-spacing: 0.08em;
   color: #ffffff;
 }
 
 .brand-wordmark span {
-  color: #60a5fa;
+  color: #38bdf8;
+  transition: color 0.25s ease;
+}
+
+.brand-logo-link:hover .brand-wordmark span {
+  color: #fb7185;
+}
+
+.brand-tagline {
+  margin-top: 2px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  transition: color 0.25s ease;
+}
+
+.brand-logo-link:hover .brand-tagline {
+  color: #fde68a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shoe-assembly,
+  .ground-shadow,
+  .promo-live-dot,
+  .logo-wave {
+    animation: none !important;
+  }
 }
 
 .store-navbar .nav-link {
@@ -91,7 +278,8 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   padding: 0.2rem 0.35rem 0.2rem 0.9rem;
-  min-width: 220px;
+  min-width: 170px;
+  max-width: 220px;
 }
 
 .nav-search-form input {
@@ -117,32 +305,73 @@ main {
   font-weight: 600;
 }
 
-.nav-cart-btn {
+.nav-icon-circle {
   position: relative;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  padding: 0.45rem 0.85rem;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.88rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-size: 0.96rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.nav-cart-btn:hover {
+.nav-icon-circle:hover {
   background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(96, 165, 250, 0.6);
   color: #ffffff;
+}
+
+.nav-avatar-btn {
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border-color: rgba(255, 255, 255, 0.28);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.nav-avatar-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.nav-pill-btn {
+  border-radius: 999px;
+  padding: 0.34rem 0.78rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.nav-settings-btn {
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+
+.nav-settings-btn:hover {
+  transform: rotate(30deg);
 }
 
 .cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
   background: var(--offer);
   color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.12rem 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  padding: 0 4px;
   border-radius: 999px;
+  border: 1.5px solid #0f172a;
 }
 
 /* Top Promo Announcement Strip */
@@ -635,6 +864,434 @@ main {
   padding: 0.1rem 0.42rem;
 }
 
+/* =====================================================
+   Unified Shoe Card:
+   Light Mode = Design B (Boutique Split-Accent)
+   Dark Mode  = Design A (Obsidian Drop) + Design B Hover
+   ===================================================== */
+.shoe-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #e11d48;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.shoe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(15, 23, 42, 0.12);
+  border-color: #cbd5e1;
+  border-top-color: #2563eb;
+}
+
+.shoe-card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.95rem 0.35rem;
+}
+
+.shoe-brand-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.shoe-cat-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 0.16rem 0.6rem;
+}
+
+.shoe-card-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  margin: 0.25rem 0.85rem 0;
+  padding: 0.85rem;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 60%, #ffffff 35%, #f1f5f9 100%);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+.shoe-card-glow {
+  position: absolute;
+  inset: 15%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+}
+
+.shoe-card-media img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.14));
+  transition: transform 0.35s ease;
+}
+
+/* Design B smooth upward float + scale hover (kept in both Light and Dark mode) */
+.shoe-card:hover .shoe-card-media img {
+  transform: scale(1.07) translateY(-3px);
+}
+
+.offer-pill {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 3;
+  pointer-events: none;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.shoe-card-body {
+  padding: 0.9rem 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.shoe-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: none;
+  margin-bottom: 0.4rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.shoe-title:hover {
+  color: #2563eb;
+}
+
+.shoe-deal-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 0.12rem 0.5rem;
+}
+
+.shoe-price-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.price-current {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.price-mrp {
+  font-size: 0.75rem;
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.price-save-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.shoe-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, filter 0.2s ease;
+}
+
+.shoe-card-cta:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.shoe-card:hover .shoe-card-cta i {
+  transform: translateX(4px);
+  transition: transform 0.2s ease;
+}
+
+/* =====================================================
+   Dark Mode Theme (Design A Cards + Full Dark UI)
+   ===================================================== */
+html[data-theme="dark"] {
+  --bg-canvas: #060a14;
+  --bg-surface: #0f172a;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.2);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+}
+
+html[data-theme="dark"] .text-dark {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .text-muted {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .bg-light {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .bg-dark-subtle {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .border {
+  border-color: var(--border) !important;
+}
+
+html[data-theme="dark"] .surface-card,
+html[data-theme="dark"] .trust-strip,
+html[data-theme="dark"] .auth-card,
+html[data-theme="dark"] .brand-tile,
+html[data-theme="dark"] .store-modal,
+html[data-theme="dark"] .store-settings-drawer {
+  background-color: #0f172a;
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .store-settings-drawer .btn-close,
+html[data-theme="dark"] .store-modal .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+html[data-theme="dark"] .category-editorial-card {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .category-editorial-card:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+html[data-theme="dark"] .trust-icon {
+  background: rgba(37, 99, 235, 0.2);
+  color: #60a5fa;
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .list-group-item,
+html[data-theme="dark"] .dropdown-menu {
+  background-color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .dropdown-item {
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .dropdown-item:hover {
+  background-color: rgba(56, 189, 248, 0.14);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .size-option-label {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+
+html[data-theme="dark"] .size-option-input:checked + .size-option-label {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #090d16;
+}
+
+html[data-theme="dark"] .btn-dark {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+html[data-theme="dark"] .btn-outline-dark {
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+html[data-theme="dark"] .btn-outline-dark:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+/* Dark Mode Shoe Card = Design A (Obsidian Drop) + Design B Hover */
+html[data-theme="dark"] .shoe-card {
+  background: linear-gradient(160deg, #0b1120 0%, #172033 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-top: 4px solid #e11d48;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+html[data-theme="dark"] .shoe-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.55);
+  border-top-color: #38bdf8;
+  box-shadow: 0 22px 42px -12px rgba(37, 99, 235, 0.42);
+}
+
+html[data-theme="dark"] .shoe-brand-label {
+  color: #38bdf8;
+}
+
+html[data-theme="dark"] .shoe-cat-chip {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .shoe-card-media {
+  background: #ffffff;
+  border-color: transparent;
+}
+
+html[data-theme="dark"] .shoe-card-glow {
+  opacity: 1;
+}
+
+html[data-theme="dark"] .offer-pill {
+  background: linear-gradient(90deg, #e11d48, #f97316);
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.38);
+}
+
+html[data-theme="dark"] .shoe-title {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .shoe-title:hover {
+  color: #38bdf8;
+}
+
+html[data-theme="dark"] .shoe-deal-pill {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.34);
+}
+
+html[data-theme="dark"] .shoe-price-strip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+html[data-theme="dark"] .price-current {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .price-mrp {
+  color: #94a3b8;
+}
+
+html[data-theme="dark"] .price-save-badge {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.16);
+}
+
+html[data-theme="dark"] .shoe-size-hint span {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="dark"] .shoe-card-cta {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+html[data-theme="dark"] .shoe-card-cta:hover {
+  filter: brightness(1.1);
+}
+
+/* Settings Toggles: Density, Offer Visibility, Reduced Motion */
+html[data-density="compact"] .shoe-card-body {
+  padding: 0.7rem 0.8rem 0.8rem;
+}
+
+html[data-density="compact"] .shoe-card-media {
+  aspect-ratio: 16 / 10;
+  padding: 0.55rem;
+}
+
+html[data-density="compact"] .shoe-size-hint {
+  display: none;
+}
+
+html[data-offers="hidden"] .offer-pill,
+html[data-offers="hidden"] .shoe-deal-wrap,
+html[data-offers="hidden"] .price-save-badge,
+html[data-offers="hidden"] .price-mrp {
+  display: none !important;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
 @media (max-width: 991.98px) {
   .hero-stage {
     padding: 1.5rem;
@@ -785,129 +1442,7 @@ main {
   object-fit: contain;
 }
 
-/* Product Cards */
-.shoe-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.shoe-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
-
-.shoe-card-media {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 3;
-  background: #f1f5f9;
-  padding: 0.85rem;
-  overflow: hidden;
-}
-
-.shoe-card-media img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 0.3s ease;
-}
-
-.shoe-card:hover .shoe-card-media img {
-  transform: scale(1.05);
-}
-
-.offer-pill {
-  position: absolute;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 3;
-  pointer-events: none;
-  background: var(--offer);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 0.25rem 0.55rem;
-  border-radius: 6px;
-  letter-spacing: 0.02em;
-}
-
-.category-pill {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  z-index: 3;
-  pointer-events: none;
-  background: rgba(15, 23, 42, 0.8);
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-}
-
-.shoe-card-body {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-}
-
-.shoe-brand-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.shoe-title {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin: 0.25rem 0 0.5rem;
-  text-decoration: none;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.shoe-title:hover {
-  color: var(--accent);
-}
-
-.price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.price-current {
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--text-main);
-}
-
-.price-mrp {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  text-decoration: line-through;
-}
-
-.price-save {
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--success);
-}
+/* Unified Product Cards defined above */
 
 /* Detail Page */
 .detail-image-stage {
