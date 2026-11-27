@@ -1,0 +1,177 @@
+{% extends 'store/base.html' %}
+{% load cart_extras %}
+
+{% block title %}{{ page_title }} — ShoeStore{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ page_title }}</h1>
+    {% if page_subtitle %}
+      <p class="text-muted mb-0">{{ page_subtitle }}</p>
+    {% endif %}
+  </div>
+  <span class="badge bg-dark-subtle text-dark px-3 py-2 fs-6">
+    {{ total_results }} shoe{{ total_results|pluralize }} found
+  </span>
+</div>
+
+<div class="row g-4">
+  <!-- Filters Sidebar -->
+  <aside class="col-lg-3">
+    <div class="surface-card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold mb-0"><i class="bi bi-sliders me-1"></i>Filters</h6>
+        <a href="{{ request.path }}" class="small text-decoration-none">Reset</a>
+      </div>
+
+      <form method="get" action="{{ request.path }}" class="d-flex flex-column gap-3">
+        {% if active_filters.q %}
+          <input type="hidden" name="q" value="{{ active_filters.q }}" />
+        {% endif %}
+
+        {% if not current_category %}
+        <div>
+          <label class="form-label small fw-semibold">Category</label>
+          <select name="category" class="form-select form-select-sm">
+            <option value="">All (Men, Women, Kids)</option>
+            {% for cat in all_categories %}
+              <option value="{{ cat.slug }}" {% if active_filters.category == cat.slug %}selected{% endif %}>
+                {{ cat.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endif %}
+
+        {% if not current_brand %}
+        <div>
+          <label class="form-label small fw-semibold">Brand</label>
+          <select name="brand" class="form-select form-select-sm">
+            <option value="">All Brands</option>
+            {% for brand in all_brands %}
+              <option value="{{ brand.slug }}" {% if active_filters.brand == brand.slug %}selected{% endif %}>
+                {{ brand.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endif %}
+
+        <div>
+          <label class="form-label small fw-semibold">Shoe Size</label>
+          <select name="size" class="form-select form-select-sm">
+            <option value="">Any Size</option>
+            {% for sz in available_sizes %}
+              <option value="{{ sz }}" {% if active_filters.size == sz %}selected{% endif %}>{{ sz }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Min ₹</label>
+            <input type="number" name="min_price" value="{{ active_filters.min_price }}" class="form-control form-control-sm" placeholder="999" min="0" />
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Max ₹</label>
+            <input type="number" name="max_price" value="{{ active_filters.max_price }}" class="form-control form-control-sm" placeholder="15000" min="0" />
+          </div>
+        </div>
+
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="checkbox"
+            name="offers"
+            value="1"
+            id="offersOnlyCheck"
+            {% if active_filters.offers %}checked{% endif %}
+          />
+          <label class="form-check-label small fw-semibold text-danger" for="offersOnlyCheck">
+            Offers &amp; Discounts Only
+          </label>
+        </div>
+
+        <div>
+          <label class="form-label small fw-semibold">Sort By</label>
+          <select name="sort" class="form-select form-select-sm">
+            <option value="featured" {% if active_filters.sort == 'featured' %}selected{% endif %}>Featured</option>
+            <option value="price_asc" {% if active_filters.sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price_desc" {% if active_filters.sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+            <option value="discount" {% if active_filters.sort == 'discount' %}selected{% endif %}>Biggest Savings</option>
+            <option value="newest" {% if active_filters.sort == 'newest' %}selected{% endif %}>Newest First</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-dark btn-sm w-100 fw-semibold">Apply Filters</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Product Grid -->
+  <div class="col-lg-9">
+    {% if products %}
+      <div id="catalog-grid" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+        {% include 'store/partials/_product_grid_items.html' %}
+      </div>
+
+      <div class="surface-card p-3 p-md-4 mt-4 text-center" id="catalog-load-more-box">
+        <div class="small text-muted mb-2">
+          Showing <strong id="shown-count">{{ shown_count }}</strong> of <strong>{{ total_results }}</strong> shoes
+        </div>
+        <div class="progress mx-auto mb-3" style="max-width: 280px; height: 6px;">
+          <div
+            id="catalog-progress-bar"
+            class="progress-bar bg-dark"
+            role="progressbar"
+            style="width: {{ progress_percent }}%;"
+          ></div>
+        </div>
+
+        {% if page_obj.has_next %}
+          <button
+            type="button"
+            id="load-more-btn"
+            class="btn btn-dark px-4 fw-semibold"
+            data-next-page="{{ page_obj.next_page_number }}"
+          >
+            <i class="bi bi-plus-circle me-1"></i>Load More Shoes
+          </button>
+
+          <noscript>
+            <nav aria-label="Catalog pagination" class="mt-3">
+              <ul class="pagination justify-content-center mb-0">
+                {% if page_obj.has_previous %}
+                  <li class="page-item">
+                    <a class="page-link" href="?{% query_transform page=page_obj.previous_page_number %}">Previous</a>
+                  </li>
+                {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                  <li class="page-item {% if num == page_obj.number %}active{% endif %}">
+                    <a class="page-link" href="?{% query_transform page=num %}">{{ num }}</a>
+                  </li>
+                {% endfor %}
+                {% if page_obj.has_next %}
+                  <li class="page-item">
+                    <a class="page-link" href="?{% query_transform page=page_obj.next_page_number %}">Next</a>
+                  </li>
+                {% endif %}
+              </ul>
+            </nav>
+          </noscript>
+        {% else %}
+          <span class="small text-muted fw-semibold">You've viewed all matching shoes.</span>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="surface-card p-5 text-center">
+        <i class="bi bi-search fs-1 text-muted mb-2 d-block"></i>
+        <h5 class="fw-bold">No matching shoes found</h5>
+        <p class="text-muted mb-3">Try clearing one or more filters or explore all branded arrivals.</p>
+        <a href="{% url 'store:product_list' %}" class="btn btn-dark btn-sm">Browse All Shoes</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

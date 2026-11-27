@@ -1,0 +1,49 @@
+<footer class="store-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="brand-wordmark mb-2">SHOE<span>STORE</span></div>
+        <p class="small text-secondary mb-3">
+          100% authentic branded footwear for Men, Women, and Kids with curated drops and seasonal offers across India.
+        </p>
+        <div class="d-flex gap-3 fs-5">
+          <a href="{% url 'store:offers' %}" aria-label="Hot Offers"><i class="bi bi-tag-fill"></i></a>
+          <a href="{% url 'store:product_list' %}" aria-label="Catalog"><i class="bi bi-grid-fill"></i></a>
+          <a href="{% url 'store:cart' %}" aria-label="Cart"><i class="bi bi-bag-fill"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6>Shop</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          {% for cat in nav_categories %}
+          <li><a href="{% url 'store:category_products' cat.slug %}">{{ cat.name }}</a></li>
+          {% endfor %}
+          <li><a href="{% url 'store:offers' %}">Hot Offers</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h6>Top Brands</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2">
+          {% for brand in nav_brands|slice:":6" %}
+          <li><a href="{% url 'store:brand_products' brand.slug %}">{{ brand.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h6>Registered Office</h6>
+        <p class="small mb-1">ShoeStore Private Limited</p>
+        <p class="small text-secondary mb-1">Bengaluru, 560103, Karnataka, India</p>
+        <p class="small text-secondary mb-0">Support: support@shoestore.local</p>
+      </div>
+    </div>
+
+    <hr class="border-secondary opacity-25 my-4" />
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary gap-2">
+      <span>&copy; 2026 ShoeStore. All rights reserved.</span>
+      <span>Authentic Brands · Cash on Delivery · Easy 7-Day Returns</span>
+    </div>
+  </div>
+</footer>

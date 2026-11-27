@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Login — ShoeStore{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <h1 class="h3 fw-bold mb-1">Welcome Back</h1>
+  <p class="text-muted small mb-4">Log in to manage your orders and checkout faster.</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}" />{% endif %}
+
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">{{ form.username.label }}</label>
+      {{ form.username }}
+      {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors|join:", " }}</div>{% endif %}
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label small fw-semibold">{{ form.password.label }}</label>
+      {{ form.password }}
+      {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors|join:", " }}</div>{% endif %}
+    </div>
+
+    <div class="d-flex justify-content-end mb-3">
+      <a href="{% url 'store:forgot_password' %}" class="small text-decoration-none">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="btn btn-dark w-100 fw-bold py-2">Login</button>
+  </form>
+
+  {% if google_oauth_enabled %}
+  <div class="text-center my-3 text-muted small">OR</div>
+  <a href="{% url 'google_login' %}" class="btn btn-outline-danger w-100 fw-semibold">
+    <i class="bi bi-google me-2"></i>Continue with Google
+  </a>
+  {% endif %}
+
+  <p class="text-center small text-muted mt-4 mb-0">
+    New to ShoeStore?
+    <a href="{% url 'store:signup' %}" class="fw-semibold text-decoration-none">Create an account</a>
+  </p>
+</div>
+{% endblock %}

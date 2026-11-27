@@ -1,0 +1,37 @@
+{% if messages %}
+  <div class="toast-stack" aria-live="polite" aria-atomic="true">
+    {% for message in messages %}
+      {% with tag=message.tags|default:'info' %}
+      <div
+        class="store-toast store-toast--{% if 'error' in tag %}error{% elif 'warning' in tag %}warning{% elif 'success' in tag %}success{% else %}info{% endif %}"
+        role="alert"
+        {% if 'error' not in tag %}data-auto-dismiss="true"{% endif %}
+      >
+        <div class="store-toast-icon">
+          {% if 'error' in tag %}
+            <i class="bi bi-exclamation-octagon-fill"></i>
+          {% elif 'warning' in tag %}
+            <i class="bi bi-exclamation-triangle-fill"></i>
+          {% elif 'success' in tag %}
+            <i class="bi bi-check-circle-fill"></i>
+          {% else %}
+            <i class="bi bi-info-circle-fill"></i>
+          {% endif %}
+        </div>
+        <div class="store-toast-body">{{ message }}</div>
+        <button
+          type="button"
+          class="store-toast-close"
+          data-toast-close
+          aria-label="Dismiss notification"
+        >
+          <i class="bi bi-x-lg"></i>
+        </button>
+        {% if 'error' not in tag %}
+          <span class="store-toast-timer" aria-hidden="true"></span>
+        {% endif %}
+      </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+{% endif %}

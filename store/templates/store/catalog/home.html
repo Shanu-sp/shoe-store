@@ -1,0 +1,258 @@
+{% extends 'store/base.html' %}
+{% load static humanize %}
+
+{% block title %}ShoeStore — Branded Shoes &amp; Deals for Men, Women &amp; Kids{% endblock %}
+
+{% block content %}
+<!-- Editorial Split Sneaker-Drop Hero -->
+<section class="hero-stage mb-4" id="hero-spotlight-stage">
+  <div class="hero-stage-grid">
+    <!-- Left Column: Editorial Messaging + Quick Entry -->
+    <div class="hero-left">
+      <div class="hero-drop-pill">
+        <span class="promo-live-dot" aria-hidden="true"></span>
+        <span>SEASON DROP // UP TO 35% OFF</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Branded Sneakers Built for <span>Every Stride.</span>
+      </h1>
+
+      <p class="hero-subcopy">
+        Curated authentic drops across Nike, Adidas, Puma, New Balance, Reebok &amp; Vans—sized for Men, Women &amp; Kids with instant checkout offers.
+      </p>
+
+      <div class="hero-quick-cats mb-4">
+        {% for cat in categories %}
+          <a href="{% url 'store:category_products' cat.slug %}" class="hero-cat-chip">
+            {{ cat.name }} <span class="opacity-75">({{ cat.active_count }})</span>
+          </a>
+        {% endfor %}
+        <a href="{% url 'store:offers' %}" class="hero-cat-chip hero-cat-chip--offer">
+          <i class="bi bi-lightning-charge-fill"></i> Hot Offers
+        </a>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{% url 'store:offers' %}" class="btn btn-danger btn-lg fw-bold px-4">
+          Shop Deals Now
+        </a>
+        <a href="{% url 'store:product_list' %}" class="btn btn-outline-light btn-lg fw-semibold px-4">
+          Explore {{ total_product_count }}+ Pairs
+        </a>
+      </div>
+
+      <div class="hero-metrics">
+        <div>
+          <strong>{{ brands|length }}</strong>
+          <span>Global Brands</span>
+        </div>
+        <div>
+          <strong>{{ total_product_count }}+</strong>
+          <span>Curated Styles</span>
+        </div>
+        <div>
+          <strong>SHOE10</strong>
+          <span>Extra 10% Code</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Floating Sneaker Spotlight -->
+    {% if hero_spotlight %}
+    <div class="hero-right">
+      <div class="spotlight-card">
+        <div class="spotlight-glow" aria-hidden="true"></div>
+
+        <div class="spotlight-slides">
+          {% for shoe in hero_spotlight %}
+          <article
+            class="spotlight-slide {% if forloop.first %}is-active{% endif %}"
+            data-spotlight-slide="{{ forloop.index0 }}"
+          >
+            <div class="spotlight-top-meta">
+              <span class="badge bg-primary-subtle text-primary fw-bold text-uppercase">
+                {{ shoe.brand.name }} · {{ shoe.category.name }}
+              </span>
+              {% if shoe.has_offer %}
+                <span class="badge bg-danger fw-bold">-{{ shoe.discount_percent }}% OFF</span>
+              {% endif %}
+            </div>
+
+            <a href="{% url 'store:detail' shoe.slug %}" class="spotlight-img-stage">
+              <img src="{{ shoe.image.url }}" alt="{{ shoe.brand.name }} {{ shoe.name }}" />
+            </a>
+
+            <div class="spotlight-info">
+              <div>
+                <h2 class="h5 fw-bold text-white mb-1">{{ shoe.name }}</h2>
+                <div class="d-flex align-items-baseline gap-2">
+                  <span class="fs-5 fw-extrabold text-white">₹{{ shoe.price|floatformat:0|intcomma }}</span>
+                  {% if shoe.has_offer %}
+                    <span class="small text-secondary text-decoration-line-through">₹{{ shoe.mrp_price|floatformat:0|intcomma }}</span>
+                    <span class="small text-success fw-bold">Save ₹{{ shoe.savings|floatformat:0|intcomma }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              <a href="{% url 'store:detail' shoe.slug %}" class="btn btn-light btn-sm fw-bold px-3">
+                View <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="spotlight-thumbs" role="tablist" aria-label="Featured drop selector">
+          {% for shoe in hero_spotlight %}
+          <button
+            type="button"
+            class="spotlight-thumb-btn {% if forloop.first %}is-active{% endif %}"
+            data-spotlight-trigger="{{ forloop.index0 }}"
+            aria-label="Spotlight {{ shoe.name }}"
+          >
+            <img src="{{ shoe.image.url }}" alt="{{ shoe.name }}" />
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Trust Strip -->
+<section class="trust-strip mb-5">
+  <div class="row g-0">
+    <div class="col-6 col-lg-3">
+      <div class="trust-item">
+        <span class="trust-icon"><i class="bi bi-patch-check-fill"></i></span>
+        <div>
+          <div class="fw-bold small">100% Authentic</div>
+          <div class="text-muted small">Verified branded pairs</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="trust-item">
+        <span class="trust-icon"><i class="bi bi-percent"></i></span>
+        <div>
+          <div class="fw-bold small">Daily Brand Offers</div>
+          <div class="text-muted small">Use code <strong>SHOE10</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="trust-item">
+        <span class="trust-icon"><i class="bi bi-truck"></i></span>
+        <div>
+          <div class="fw-bold small">Free Pan-India Delivery</div>
+          <div class="text-muted small">Fast doorstep shipping</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="trust-item">
+        <span class="trust-icon"><i class="bi bi-cash-coin"></i></span>
+        <div>
+          <div class="fw-bold small">Cash on Delivery</div>
+          <div class="text-muted small">Easy 7-day returns</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Editorial Shop by Category -->
+<section class="mb-5">
+  <div class="section-header">
+    <div>
+      <h2>Shop by Category</h2>
+      <p>Tailored footwear collections for every age and stride.</p>
+    </div>
+    <a href="{% url 'store:product_list' %}" class="btn btn-outline-dark btn-sm fw-semibold">View All</a>
+  </div>
+  <div class="row g-3">
+    {% for cat in categories %}
+    <div class="col-md-4">
+      <a href="{% url 'store:category_products' cat.slug %}" class="category-editorial-card">
+        <div class="category-editorial-copy">
+          <span class="category-editorial-tag">{{ cat.active_count }} style{{ cat.active_count|pluralize }}</span>
+          <h3>{{ cat.name }}</h3>
+          <span class="category-editorial-cta">
+            Explore {{ cat.name }} <i class="bi bi-arrow-right ms-1"></i>
+          </span>
+        </div>
+        <div class="category-editorial-media">
+          {% if cat.image %}
+            <img src="{{ cat.image.url }}" alt="{{ cat.name }} Shoes" loading="lazy" />
+          {% endif %}
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Hot Deals & Offers -->
+{% if offer_products %}
+<section class="mb-5">
+  <div class="section-header">
+    <div>
+      <h2><i class="bi bi-lightning-charge-fill text-danger me-1"></i>Hot Offers &amp; Price Drops</h2>
+      <p>Grab limited-time discounts on top global sneaker brands.</p>
+    </div>
+    <a href="{% url 'store:offers' %}" class="btn btn-danger btn-sm fw-semibold">See All Deals</a>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    {% for product in offer_products %}
+      <div class="col">
+        {% include 'store/partials/_product_card.html' %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Shop by Brand -->
+<section class="mb-5">
+  <div class="section-header">
+    <div>
+      <h2>Shop by Brand</h2>
+      <p>Official picks from the world's favorite footwear labels.</p>
+    </div>
+  </div>
+  <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+    {% for brand in brands %}
+    <div class="col">
+      <a href="{% url 'store:brand_products' brand.slug %}" class="brand-tile">
+        <div class="brand-logo-wrap">
+          <img src="{{ brand.image.url }}" alt="{{ brand.name }} logo" loading="lazy" />
+        </div>
+        <div class="text-center">
+          <div class="fw-bold">{{ brand.name }}</div>
+          <div class="small text-muted">{{ brand.active_count }} pair{{ brand.active_count|pluralize }}</div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Featured Arrivals -->
+<section>
+  <div class="section-header">
+    <div>
+      <h2>Featured Sneakers</h2>
+      <p>Handpicked bestsellers across Men, Women &amp; Kids.</p>
+    </div>
+    <a href="{% url 'store:product_list' %}" class="btn btn-outline-dark btn-sm fw-semibold">Explore Catalog</a>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    {% for product in featured_products %}
+      <div class="col">
+        {% include 'store/partials/_product_card.html' %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

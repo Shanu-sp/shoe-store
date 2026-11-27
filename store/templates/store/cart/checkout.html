@@ -1,0 +1,101 @@
+{% extends 'store/base.html' %}
+{% load humanize %}
+
+{% block title %}Checkout — ShoeStore{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Secure Checkout</h1>
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="surface-card p-4">
+      <h5 class="fw-bold mb-3">Delivery Details</h5>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">{{ form.full_name.label }}</label>
+            {{ form.full_name }}
+            {% if form.full_name.errors %}<div class="text-danger small mt-1">{{ form.full_name.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">{{ form.phone.label }}</label>
+            {{ form.phone }}
+            {% if form.phone.errors %}<div class="text-danger small mt-1">{{ form.phone.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-semibold small">{{ form.address.label }}</label>
+            {{ form.address }}
+            {% if form.address.errors %}<div class="text-danger small mt-1">{{ form.address.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">{{ form.city.label }}</label>
+            {{ form.city }}
+            {% if form.city.errors %}<div class="text-danger small mt-1">{{ form.city.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold small">{{ form.pincode.label }}</label>
+            {{ form.pincode }}
+            {% if form.pincode.errors %}<div class="text-danger small mt-1">{{ form.pincode.errors|join:", " }}</div>{% endif %}
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-bold small d-block mb-2">Payment Method</label>
+            {% for radio in form.payment_method %}
+            <div class="form-check border rounded p-3 bg-light">
+              {{ radio.tag }}
+              <label class="form-check-label fw-semibold ms-1" for="{{ radio.id_for_label }}">
+                {{ radio.choice_label }} (Pay when your shoes arrive)
+              </label>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg w-100 fw-bold mt-4">
+          Place Order · ₹{{ total|floatformat:0|intcomma }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="surface-card p-4">
+      <h5 class="fw-bold mb-3">Order Summary ({{ item_count }} item{{ item_count|pluralize }})</h5>
+      <ul class="list-group list-group-flush mb-3">
+        {% for item in items %}
+        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-semibold">{{ item.product.brand.name }} {{ item.product.name }}</div>
+            <small class="text-muted">Size {{ item.size }} × {{ item.quantity }}</small>
+          </div>
+          <span class="fw-bold">₹{{ item.line_total|floatformat:0|intcomma }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+
+      {% if coupon_discount > 0 %}
+      <div class="d-flex justify-content-between small text-success fw-semibold mb-2">
+        <span>Promo ({{ coupon.code }})</span>
+        <span>-₹{{ coupon_discount|floatformat:0|intcomma }}</span>
+      </div>
+      {% endif %}
+
+      <div class="d-flex justify-content-between small text-muted mb-2">
+        <span>Shipping</span>
+        <span class="text-success fw-semibold">FREE</span>
+      </div>
+
+      <hr />
+      <div class="d-flex justify-content-between fw-extrabold fs-5">
+        <span>Total Payable</span>
+        <span>₹{{ total|floatformat:0|intcomma }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

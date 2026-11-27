@@ -1,0 +1,108 @@
+<nav class="navbar navbar-expand-lg store-navbar sticky-top" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand brand-wordmark" href="{% url 'store:home' %}">
+      SHOE<span>STORE</span>
+    </a>
+
+    <button
+      class="navbar-toggler border-secondary text-white"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <i class="bi bi-list fs-4"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'store:product_list' %}">All Shoes</a>
+        </li>
+        {% for cat in nav_categories %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'store:category_products' cat.slug %}">
+            {{ cat.name }}
+          </a>
+        </li>
+        {% endfor %}
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Brands
+          </a>
+          <ul class="dropdown-menu shadow-sm">
+            {% for brand in nav_brands %}
+            <li>
+              <a class="dropdown-item" href="{% url 'store:brand_products' brand.slug %}">
+                {{ brand.name }}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-offers-pill" href="{% url 'store:offers' %}">
+            <i class="bi bi-lightning-charge-fill me-1"></i>Offers
+          </a>
+        </li>
+      </ul>
+
+      <form
+        class="nav-search-form me-lg-3"
+        method="get"
+        action="{% url 'store:search' %}"
+        role="search"
+      >
+        <input
+          id="nav-search-input"
+          type="search"
+          name="q"
+          value="{{ request.GET.q|default:'' }}"
+          placeholder="Search shoes... ( / )"
+          aria-label="Search shoes"
+        />
+        <button type="submit" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+        <a href="{% url 'store:cart' %}" class="nav-cart-btn">
+          <i class="bi bi-bag"></i>
+          <span>Cart</span>
+          {% if cart_count > 0 %}
+          <span class="cart-badge">{{ cart_count }}</span>
+          {% endif %}
+        </a>
+
+        {% if user.is_authenticated %}
+          <a href="{% url 'store:profile' %}" class="btn btn-outline-light btn-sm fw-semibold">
+            <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+          </a>
+          {% if user.is_staff %}
+          <a href="/admin/" class="btn btn-warning btn-sm fw-semibold">Admin</a>
+          {% endif %}
+          <button
+            type="button"
+            class="btn btn-sm btn-danger fw-semibold"
+            data-bs-toggle="modal"
+            data-bs-target="#logoutConfirmModal"
+          >
+            Logout
+          </button>
+        {% else %}
+          <a href="{% url 'store:login' %}" class="btn btn-outline-light btn-sm fw-semibold">Login</a>
+          <a href="{% url 'store:signup' %}" class="btn btn-primary btn-sm fw-semibold">Sign Up</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

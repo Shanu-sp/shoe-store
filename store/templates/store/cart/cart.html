@@ -1,0 +1,129 @@
+{% extends 'store/base.html' %}
+{% load humanize %}
+
+{% block title %}Your Shopping Cart — ShoeStore{% endblock %}
+
+{% block content %}
+<h1 class="h3 fw-bold mb-4">Your Shopping Bag</h1>
+
+{% if items %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="d-flex flex-column gap-3">
+      {% for item in items %}
+      <div class="surface-card p-3">
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+          <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="cart-thumb" />
+
+          <div class="flex-grow-1">
+            <span class="shoe-brand-label">{{ item.product.brand.name }}</span>
+            <h5 class="fw-bold mb-1">
+              <a href="{% url 'store:detail' item.product.slug %}" class="text-decoration-none text-dark">
+                {{ item.product.name }}
+              </a>
+            </h5>
+            <div class="d-flex flex-wrap gap-2 align-items-center small text-muted">
+              <span class="badge bg-light text-dark border">Size: {{ item.size }}</span>
+              <span>Unit: ₹{{ item.unit_price|floatformat:0|intcomma }}</span>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <form method="post" action="{% url 'store:update_cart' %}" class="d-flex align-items-center gap-1">
+              {% csrf_token %}
+              <input type="hidden" name="key" value="{{ item.key }}" />
+              <input
+                type="number"
+                name="quantity"
+                value="{{ item.quantity }}"
+                min="1"
+                max="{{ item.max_stock }}"
+                class="form-control form-control-sm text-center"
+                style="width: 68px;"
+              />
+              <button type="submit" class="btn btn-outline-dark btn-sm">Update</button>
+            </form>
+
+            <form method="post" action="{% url 'store:remove_from_cart' %}">
+              {% csrf_token %}
+              <input type="hidden" name="key" value="{{ item.key }}" />
+              <button type="submit" class="btn btn-outline-danger btn-sm" aria-label="Remove item">
+                <i class="bi bi-trash"></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="text-sm-end" style="min-width: 96px;">
+            <div class="fw-bold fs-5">₹{{ item.line_total|floatformat:0|intcomma }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="surface-card p-4 sticky-top" style="top: 84px;">
+      <h5 class="fw-bold mb-3">Order Summary</h5>
+
+      <form method="post" action="{% url 'store:apply_coupon' %}" class="mb-3">
+        {% csrf_token %}
+        <label class="form-label small fw-semibold">Promo Code</label>
+        <div class="input-group input-group-sm">
+          <input
+            type="text"
+            name="coupon_code"
+            value="{{ coupon.code|default:'' }}"
+            class="form-control text-uppercase"
+            placeholder="Try SHOE10"
+          />
+          <button type="submit" class="btn btn-dark">Apply</button>
+        </div>
+      </form>
+
+      <div class="d-flex justify-content-between mb-2 small">
+        <span class="text-muted">Items ({{ item_count }})</span>
+        <span>₹{{ mrp_total|floatformat:0|intcomma }}</span>
+      </div>
+
+      {% if product_savings > 0 %}
+      <div class="d-flex justify-content-between mb-2 small text-success fw-semibold">
+        <span>Offer Savings</span>
+        <span>-₹{{ product_savings|floatformat:0|intcomma }}</span>
+      </div>
+      {% endif %}
+
+      {% if coupon_discount > 0 %}
+      <div class="d-flex justify-content-between mb-2 small text-success fw-semibold">
+        <span>Promo ({{ coupon.code }})</span>
+        <span>-₹{{ coupon_discount|floatformat:0|intcomma }}</span>
+      </div>
+      {% endif %}
+
+      <div class="d-flex justify-content-between mb-3 small">
+        <span class="text-muted">Delivery</span>
+        <span class="text-success fw-semibold">FREE</span>
+      </div>
+
+      <hr />
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <span class="fw-bold fs-5">Total</span>
+        <span class="fw-extrabold fs-4">₹{{ total|floatformat:0|intcomma }}</span>
+      </div>
+
+      <a href="{% url 'store:checkout' %}" class="btn btn-primary btn-lg w-100 fw-bold">
+        Proceed to Checkout
+      </a>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="surface-card p-5 text-center">
+  <i class="bi bi-bag-x fs-1 text-muted d-block mb-3"></i>
+  <h4 class="fw-bold">Your cart is empty</h4>
+  <p class="text-muted mb-4">Discover branded sneakers &amp; hot offers for Men, Women &amp; Kids.</p>
+  <a href="{% url 'store:offers' %}" class="btn btn-danger fw-semibold me-2">Shop Offers</a>
+  <a href="{% url 'store:product_list' %}" class="btn btn-dark fw-semibold">Explore All Shoes</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends 'store/base.html' %}
+{% load humanize %}
+
+{% block title %}{{ product.brand.name }} {{ product.name }} — ShoeStore{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4">
+  <ol class="breadcrumb small">
+    <li class="breadcrumb-item"><a href="{% url 'store:home' %}">Home</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'store:category_products' product.category.slug %}">{{ product.category.name }}</a></li>
+    <li class="breadcrumb-item"><a href="{% url 'store:brand_products' product.brand.slug %}">{{ product.brand.name }}</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-4 align-items-start">
+  <div class="col-lg-6">
+    <div class="detail-image-stage">
+      {% if product.has_offer %}
+        <span class="offer-pill fs-6 px-3 py-1">-{{ product.discount_percent }}% OFF</span>
+      {% endif %}
+      <img src="{{ product.image.url }}" alt="{{ product.brand.name }} {{ product.name }}" />
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="surface-card p-4">
+      <div class="d-flex align-items-center gap-2 mb-2">
+        <a href="{% url 'store:brand_products' product.brand.slug %}" class="badge bg-primary-subtle text-primary text-decoration-none fw-bold px-2 py-1">
+          {{ product.brand.name }}
+        </a>
+        <a href="{% url 'store:category_products' product.category.slug %}" class="badge bg-dark-subtle text-dark text-decoration-none fw-semibold px-2 py-1">
+          {{ product.category.name }}
+        </a>
+        {% if product.offer_label and product.has_offer %}
+          <span class="badge bg-danger text-white">{{ product.offer_label }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="h2 fw-bold mb-3">{{ product.name }}</h1>
+
+      <div class="price-row mb-3">
+        <span class="fs-2 fw-extrabold">₹{{ product.price|floatformat:0|intcomma }}</span>
+        {% if product.has_offer %}
+          <span class="fs-5 price-mrp">₹{{ product.mrp_price|floatformat:0|intcomma }}</span>
+          <span class="badge bg-success-subtle text-success fs-6">
+            Save ₹{{ product.savings|floatformat:0|intcomma }} ({{ product.discount_percent }}% OFF)
+          </span>
+        {% endif %}
+      </div>
+
+      <p class="text-muted mb-4">{{ product.description }}</p>
+
+      {% if product.colorway or product.material %}
+      <div class="row g-2 mb-4 small">
+        {% if product.colorway %}
+        <div class="col-6">
+          <div class="p-2 rounded bg-light border">
+            <span class="text-muted d-block">Colorway</span>
+            <strong>{{ product.colorway }}</strong>
+          </div>
+        </div>
+        {% endif %}
+        {% if product.material %}
+        <div class="col-6">
+          <div class="p-2 rounded bg-light border">
+            <span class="text-muted d-block">Material</span>
+            <strong>{{ product.material }}</strong>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'store:add_to_cart' product.id %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}" />
+
+        <div class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <label class="form-label fw-bold mb-0">Select Size</label>
+            <span id="selected-size-stock" class="small text-muted">
+              {% if product.in_stock %}Pick a size below{% else %}Currently out of stock{% endif %}
+            </span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            {% for s in sizes %}
+              <div>
+                <input
+                  type="radio"
+                  class="size-option-input"
+                  name="size"
+                  id="size-{{ s.id }}"
+                  value="{{ s.size }}"
+                  data-stock="{{ s.stock }}"
+                  {% if s.stock == 0 %}disabled{% endif %}
+                  {% if forloop.first and s.stock > 0 %}checked{% endif %}
+                  required
+                />
+                <label class="size-option-label" for="size-{{ s.id }}">{{ s.size }}</label>
+              </div>
+            {% empty %}
+              <p class="text-danger small mb-0">No sizes configured for this product.</p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="detail-qty-input" class="form-label fw-bold">Quantity</label>
+          <div class="input-group" style="max-width: 150px;" data-qty-stepper>
+            <button type="button" class="btn btn-outline-secondary" data-qty-dec aria-label="Decrease quantity">-</button>
+            <input
+              type="number"
+              id="detail-qty-input"
+              name="quantity"
+              value="1"
+              min="1"
+              max="10"
+              class="form-control text-center fw-bold"
+            />
+            <button type="button" class="btn btn-outline-secondary" data-qty-inc aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="d-grid d-sm-flex gap-2">
+          <button
+            type="submit"
+            name="action"
+            value="add"
+            class="btn btn-dark btn-lg flex-fill fw-bold"
+            {% if not product.in_stock %}disabled{% endif %}
+          >
+            <i class="bi bi-bag-plus me-2"></i>Add to Cart
+          </button>
+          <button
+            type="submit"
+            name="action"
+            value="buy_now"
+            class="btn btn-primary btn-lg flex-fill fw-bold"
+            {% if not product.in_stock %}disabled{% endif %}
+          >
+            <i class="bi bi-lightning-fill me-1"></i>Buy Now
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% if related_products %}
+<section class="mt-5">
+  <div class="section-header">
+    <div>
+      <h2>You Might Also Like</h2>
+      <p>Similar picks from {{ product.brand.name }} &amp; {{ product.category.name }}.</p>
+    </div>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    {% for product in related_products %}
+      <div class="col">
+        {% include 'store/partials/_product_card.html' %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
